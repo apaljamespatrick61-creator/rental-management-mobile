@@ -1,7 +1,7 @@
 import { CommonActions } from "@react-navigation/native";
 import { act, renderHook } from "@testing-library/react-native";
-import { queryClient } from "../../../services/query/query-client";
 import { httpClient } from "../../../services/http/client";
+import { queryClient } from "../../../services/query/query-client";
 import { useAuthStore } from "../model/auth-store";
 import { useLogout } from "./use-logout";
 

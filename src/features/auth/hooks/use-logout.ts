@@ -1,8 +1,8 @@
 import { CommonActions, useNavigation } from "@react-navigation/native";
 import { useCallback } from "react";
 import { queryClient } from "../../../services/query/query-client";
-import { logout as logoutRequest } from "../services/auth-service";
 import { useAuthStore } from "../model/auth-store";
+import { logout as logoutRequest } from "../services/auth-service";
 
 export function useLogout() {
   const navigation = useNavigation<any>();

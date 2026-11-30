@@ -1,11 +1,13 @@
+import * as SecureStore from "expo-secure-store";
+
 export const secureStorage = {
-  async getItem(_key: string) {
-    return null;
+  getItem(key: string) {
+    return SecureStore.getItemAsync(key);
   },
-  async setItem(_key: string, _value: string) {
-    return;
+  setItem(key: string, value: string) {
+    return SecureStore.setItemAsync(key, value);
   },
-  async removeItem(_key: string) {
-    return;
+  removeItem(key: string) {
+    return SecureStore.deleteItemAsync(key);
   },
 };

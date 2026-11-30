@@ -1,7 +1,7 @@
 import { CommonActions } from "@react-navigation/native";
 import { act, renderHook } from "@testing-library/react-native";
 import { queryClient } from "../../../services/query/query-client";
-import { secureStorage } from "../../../services/storage/secure-storage";
+import { httpClient } from "../../../services/http/client";
 import { useAuthStore } from "../model/auth-store";
 import { useLogout } from "./use-logout";
 
@@ -19,7 +19,7 @@ describe("useLogout", () => {
   });
 
   it("clears the session and resets navigation to Auth", async () => {
-    const removeSpy = jest.spyOn(secureStorage, "removeItem");
+    const postSpy = jest.spyOn(httpClient, "post").mockResolvedValue({});
     const clearSpy = jest.spyOn(queryClient, "clear");
     const { result } = renderHook(() => useLogout());
 
@@ -27,7 +27,7 @@ describe("useLogout", () => {
       await result.current();
     });
 
-    expect(removeSpy).toHaveBeenCalledWith("authToken");
+    expect(postSpy).toHaveBeenCalledWith("/auth/logout");
     expect(clearSpy).toHaveBeenCalled();
     expect(useAuthStore.getState().isAuthenticated).toBe(false);
     expect(mockDispatch).toHaveBeenCalledWith(

@@ -1,18 +1,10 @@
 import axios from "axios";
-import { secureStorage } from "../storage/secure-storage";
 
 export const httpClient = axios.create({
   baseURL: process.env.EXPO_PUBLIC_API_URL,
   timeout: 10000,
+  withCredentials: true,
   headers: { "Content-Type": "application/json" },
-});
-
-httpClient.interceptors.request.use(async (config) => {
-  const token = await secureStorage.getItem("authToken");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
 });
 
 httpClient.interceptors.response.use(
